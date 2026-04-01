@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reescriu · Humanitza · Redacta</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+      textarea { width: 100%; min-height: 220px; }
+      .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+      .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+      .error { color: #b00020; font-weight: bold; }
+      .ok { color: #006400; }
+      pre { white-space: pre-wrap; }
+      .small { color: #555; font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Reescriu, humanitza i torna a redactar</h1>
+    <p class="small">Entrades d'instruccions per xat o fitxer (.txt/.md/.docx) amb control estricte de longitud i rigor acadèmic.</p>
+
+    <form action="/rewrite" method="post" enctype="multipart/form-data">
+      <div class="card">
+        <label for="source_text"><strong>Text original</strong></label>
+        <textarea id="source_text" name="source_text" required></textarea>
+      </div>
+
+      <div class="row">
+        <div class="card">
+          <label for="mode"><strong>Mode</strong></label><br />
+          <select id="mode" name="mode">
+            <option>Reescriure</option>
+            <option>Humanitzar</option>
+            <option>Tornar a redactar</option>
+          </select>
+          <br /><br />
+
+          <label for="strictness"><strong>Rigor acadèmic</strong></label><br />
+          <select id="strictness" name="strictness">
+            <option value="alt">Alt</option>
+            <option value="mitja">Mitjà</option>
+            <option value="baixa">Baix</option>
+          </select>
+          <br /><br />
+
+          <label for="model"><strong>Model</strong></label><br />
+          <input id="model" name="model" value="{{ model }}" />
+        </div>
+
+        <div class="card">
+          <label for="chat_instructions"><strong>Instruccions via xat</strong></label>
+          <textarea id="chat_instructions" name="chat_instructions" style="min-height: 160px"></textarea>
+          <br />
+          <label for="instruction_file"><strong>Puja instruccions (fitxer)</strong></label><br />
+          <input id="instruction_file" name="instruction_file" type="file" accept=".txt,.md,.docx" />
+        </div>
+      </div>
+
+      <button type="submit">Executa reescriptura</button>
+    </form>
+
+    {% if error %}
+      <p class="error">Error: {{ error }}</p>
+    {% endif %}
+
+    {% if output %}
+      <div class="card">
+        <h2>Resultat</h2>
+        <pre>{{ output }}</pre>
+      </div>
+    {% endif %}
+
+    {% if report %}
+      <div class="card">
+        <h3>Informe de longitud</h3>
+        <ul>
+          <li>Paraules originals: {{ report.original_words }}</li>
+          <li>Paraules reescrites: {{ report.rewritten_words }}</li>
+          <li>Delta paraules: {{ report.delta_words_percent }}%</li>
+          <li>Caràcters originals: {{ report.original_chars }}</li>
+          <li>Caràcters reescrits: {{ report.rewritten_chars }}</li>
+          <li>Delta caràcters: {{ report.delta_chars_percent }}%</li>
+        </ul>
+        <p class="ok">Objectiu paraules (±2%): {{ report.word_target_ok }}</p>
+        <p class="ok">Objectiu caràcters (±3%): {{ report.char_target_ok }}</p>
+      </div>
+    {% endif %}
+  </body>
+</html>
