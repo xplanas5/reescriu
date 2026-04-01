@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reescriu · GitHub Pages</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/mammoth@1.7.2/mammoth.browser.min.js"></script>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Reescriu, humanitza i torna a redactar</h1>
+      <p>App estàtica preparada per a GitHub Pages.</p>
+
+      <section class="card">
+        <label>OpenAI API Key (només sessió local)</label>
+        <input id="apiKey" type="password" placeholder="sk-..." />
+
+        <label>Model</label>
+        <input id="model" value="gpt-4.1-mini" />
+      </section>
+
+      <section class="card grid">
+        <div>
+          <label>Text original</label>
+          <textarea id="sourceText" rows="12"></textarea>
+
+          <label>Mode</label>
+          <select id="mode">
+            <option>Reescriure</option>
+            <option>Humanitzar</option>
+            <option>Tornar a redactar</option>
+          </select>
+
+          <label>Rigor acadèmic</label>
+          <select id="strictness">
+            <option value="alt">Alt</option>
+            <option value="mitja">Mitjà</option>
+            <option value="baixa">Baix</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Instruccions via xat</label>
+          <textarea id="chatInstructions" rows="8"></textarea>
+
+          <label>Instruccions via fitxer (.txt/.md/.docx)</label>
+          <input id="instructionFile" type="file" accept=".txt,.md,.docx" />
+          <small id="fileStatus"></small>
+        </div>
+      </section>
+
+      <button id="runBtn">Executa</button>
+      <p id="status"></p>
+
+      <section class="card">
+        <h2>Resultat</h2>
+        <pre id="output"></pre>
+      </section>
+
+      <section class="card">
+        <h3>Informe de longitud</h3>
+        <ul id="metrics"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
