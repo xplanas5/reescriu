@@ -1,27 +1,32 @@
-# Reescriu (GitHub Pages)
+# Reescriu
 
-Aplicació **estàtica** per GitHub Pages que permet:
+Aplicació web per:
 - reescriure text,
 - humanitzar-lo,
-- tornar-lo a redactar,
-a partir d'instruccions per xat i/o fitxer (`.txt`, `.md`, `.docx`).
+- tornar-lo a redactar a partir d'instruccions.
 
-## Com funciona
+Inclou:
+- entrada d'instruccions via xat,
+- pujada d'instruccions via fitxer (`.txt`, `.md`, `.docx`),
+- comprovació de conservació de mida del text (paraules i caràcters),
+- orientació a rigor acadèmic configurable.
 
-- Frontend pur (`index.html` + `script.js` + `styles.css`).
-- Crida directa des del navegador a l'API de respostes d'OpenAI.
-- Control de mida:
-  - paraules objectiu: ±2%
-  - caràcters objectiu: ±3%
-- Si la mida se'n va, fa fins a 2 intents d'ajust automàtic.
+## Execució
 
-## Desplegament a GitHub Pages
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+export OPENAI_API_KEY="..."
+uvicorn app:app --reload
+```
 
-1. Puja el repositori a GitHub.
-2. Activa **Settings → Pages → Build and deployment → GitHub Actions**.
-3. Fes push a `main` (o `work`) i el workflow publicarà l'app.
+Obre: `http://127.0.0.1:8000`
 
-## Seguretat
+## Nota sobre rigor i mida
 
-L'API key s'introdueix al navegador i **no s'emmagatzema al servidor** (app estàtica).
-Per entorns productius, és recomanable un backend proxy per protegir credencials.
+L'aplicació força el model amb una política de longitud estricta:
+- paraules: objectiu ±2%,
+- caràcters: objectiu ±3%.
+
+Aquests límits es reporten al final de cada execució.
